@@ -1,6 +1,6 @@
-# Prime Sport — Website Statis (Edisi Editorial)
+# Prime Sport — Website Statis
 
-Situs profil kontraktor lapangan olahraga PRIME SPORT. HTML, CSS, dan JavaScript murni, tanpa build step. Arah visual: kertas hangat, tinta hitam, aksi oranye, tipografi serif editorial.
+Situs profil kontraktor lapangan olahraga PRIME SPORT. HTML, CSS, dan JavaScript murni, tanpa build step.
 
 ## Isi paket
 
@@ -43,7 +43,7 @@ Form kontak mengirim pesan ke nomor di `config.js`. Jika masih placeholder, pesa
 ## Catatan
 
 - Foto adalah referensi visual stok, bukan dokumentasi proyek PRIME SPORT. Ada disklaimer di halaman. Ganti file di `assets/photos/` dengan foto proyek asli jika tersedia.
-- Font Inter, Space Grotesk, dan IBM Plex Mono dimuat dari Google Fonts; tanpa internet situs memakai font sistem.
+- Font Barlow dan Barlow Condensed dimuat dari Google Fonts; tanpa internet situs memakai font sistem.
 - `robots.txt` sudah tidak menunjuk domain lama. `sitemap.xml` belum dibuat—tambahkan setelah domain final diketahui.
 - Filter portfolio memakai query string (`?type=tenis`, `?type=indoor`), jadi bisa di-bookmark dan tetap bekerja setelah refresh.
 - File `.gitignore` hanya untuk kerja lokal; tidak perlu di-upload ke hosting.
