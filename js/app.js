@@ -55,8 +55,8 @@
     var items = [
       ["home", "Beranda", BASE + "#atas"],
       ["layanan", "Layanan", BASE + "#layanan"],
-      ["visi", "Visi & misi", BASE + "#visi-misi"],
       ["portfolio", "Portfolio", BASE + "portfolio/"],
+      ["proses", "Cara kerja", BASE + "#proses"],
       ["kontak", "Kontak", BASE + "#kontak"]
     ];
     var links = items.map(function (it) {
@@ -64,21 +64,34 @@
     }).join("");
     h.innerHTML =
       '<div class="shell header-in">' +
-      '<a class="logo" href="' + BASE + '#atas" aria-label="PRIME SPORT — beranda"><img class="logo-mark" src="' + BASE + 'assets/mark.svg" alt="" width="38" height="38"><span class="logo-word">PRIME <em>SPORT</em></span></a>' +
+      '<a class="logo" href="' + BASE + '#atas" aria-label="PRIME SPORT — beranda"><img class="logo-mark" src="' + BASE + 'assets/mark.svg" alt="" width="34" height="34"><span class="logo-word">PRIME <em>SPORT</em></span></a>' +
       '<nav class="nav" id="nav" aria-label="Navigasi utama">' + links + "</nav>" +
       '<div class="header-actions"><a class="btn btn--primary header-cta" href="' + BASE + '#kontak">Minta penawaran</a>' +
       '<button class="menu-btn" id="menu-btn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">' + icon("menu") + "</button></div></div>";
 
     var btn = $("#menu-btn");
-    btn.addEventListener("click", function () {
-      var open = body.classList.toggle("nav-open");
+
+    function setMenu(open) {
+      body.classList.toggle("nav-open", open);
+      document.documentElement.classList.toggle("nav-open", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+      btn.innerHTML = icon(open ? "close" : "menu");
+    }
+
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setMenu(!body.classList.contains("nav-open"));
     });
     $all("#nav a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        body.classList.remove("nav-open");
-        btn.setAttribute("aria-expanded", "false");
-      });
+      a.addEventListener("click", function () { setMenu(false); });
+    });
+    document.addEventListener("click", function (e) {
+      if (!body.classList.contains("nav-open")) return;
+      if (!e.target.closest(".site-header")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && body.classList.contains("nav-open")) setMenu(false);
     });
   }
 
@@ -89,10 +102,10 @@
     f.innerHTML =
       '<div class="shell"><div class="foot-top">' +
       '<div class="foot-brand"><a class="logo" href="' + BASE + '#atas"><img class="logo-mark" src="' + BASE + 'assets/mark.svg" alt="" width="34" height="34"><span class="logo-word">PRIME <em>SPORT</em></span></a>' +
-      "<p>Kontraktor lapangan olahraga dari Gondang, Tulungagung. Pembangunan, pengecatan, renovasi, dan pekerjaan pendukung lapangan.</p></div>" +
+      "<p>Kontraktor lapangan olahraga dari Gondang, Tulungagung. Membangun, mengecat, dan merawat lapangan agar tetap terpakai.</p></div>" +
       '<div><div class="foot-h">Jelajahi</div><div class="foot-links">' +
-      '<a href="' + BASE + '#layanan">Layanan</a><a href="' + BASE + '#visi-misi">Visi &amp; misi</a><a href="' + BASE + 'portfolio/">Portfolio</a><a href="' + BASE + '#kontak">Kontak</a></div></div>' +
-      '<div><div class="foot-h">Layanan</div><div class="foot-links">' +
+      '<a href="' + BASE + '#layanan">Layanan</a><a href="' + BASE + '#portfolio">Jenis fasilitas</a><a href="' + BASE + 'portfolio/">Portfolio</a><a href="' + BASE + '#kontak">Kontak</a></div></div>' +
+      '<div><div class="foot-h">Lingkup</div><div class="foot-links">' +
       '<a href="' + BASE + '#layanan">Pembangunan lapangan</a><a href="' + BASE + '#layanan">Pengecatan permukaan</a><a href="' + BASE + '#layanan">Renovasi &amp; perawatan</a><a href="' + BASE + '#layanan">Pagar &amp; area pendukung</a></div></div>' +
       '<div><div class="foot-h">Kontak</div><div class="foot-links">' +
       '<a href="' + waLink() + '" target="_blank" rel="noopener">' + esc(S.phoneDisplay) + "</a>" +
@@ -319,15 +332,16 @@
       return '<div class="hero-slide' + (i === 0 ? " is-active" : "") + '">' + img(s, i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + "</div>";
     }).join("");
     ctrl.innerHTML =
-      '<span class="cap" id="hero-cap" aria-live="polite">' + esc(D.hero[0].caption) + "</span>" +
       '<button type="button" data-dir="-1" aria-label="Foto sebelumnya">' + icon("chevL") + "</button>" +
       '<button type="button" data-dir="1" aria-label="Foto berikutnya">' + icon("chevR") + "</button>";
+    var cap = $("#hero-cap");
+    cap.textContent = D.hero[0].caption;
 
     var slides = $all(".hero-slide", wrap);
     function go(i) {
       idx = (i + slides.length) % slides.length;
       slides.forEach(function (s, n) { s.classList.toggle("is-active", n === idx); });
-      $("#hero-cap").textContent = D.hero[idx].caption;
+      cap.textContent = D.hero[idx].caption;
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function start() {
