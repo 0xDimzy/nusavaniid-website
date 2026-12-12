@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Setelah domain final ditentukan, tambahkan baris:
-# Sitemap: https://DOMAIN-ANDA/sitemap.xml
+Sitemap: https://nusavaniid.com/sitemap.xml

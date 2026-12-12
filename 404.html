@@ -1,36 +1,43 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Halaman tidak ditemukan — PRIME SPORT</title>
+  <title>Page Not Found | Nusavaniid</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0e1613">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/favicon.png">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101410" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/css/style.css">
+  <script>
+    (function (t) {
+      try { t = localStorage.getItem("nusavaniid_theme"); } catch (e) {}
+      if (t !== "dark" && t !== "light") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 </head>
 <body data-page="404" data-base="/">
-  <a class="skip" href="#konten">Langsung ke konten utama</a>
+  <a class="skip" href="#konten">Skip to main content</a>
   <header id="site-header"></header>
-
-  <main class="nf" id="konten">
+  <main class="not-found" id="konten">
     <div class="shell">
-      <div class="nf-code">4<em>0</em>4</div>
-      <h1>Halaman ini belum kita bangun.</h1>
-      <p>Sepertinya alamat yang kamu tuju salah ketik atau sudah dipindah. Lapangannya siap — kembali ke halaman utama, atau langsung konsultasi lewat WhatsApp.</p>
+      <div class="nf-code">4<i>0</i>4</div>
+      <h1 class="section-title">This page never made it out of the curing room.</h1>
+      <p>The page you are looking for does not exist or has moved. Our vanilla, however, is exactly where it should be.</p>
       <div class="nf-actions">
-        <a class="btn btn--primary" href="/">Kembali ke beranda</a>
-        <a class="btn btn--line-light" href="#" data-href="wa" target="_blank" rel="noopener">Chat WhatsApp</a>
+        <a class="button gold" href="/"><span>Back to Home</span><span class="arrow-icon" aria-hidden="true"></span></a>
+        <a class="button outline" href="https://wa.me/6285111580309" target="_blank" rel="noopener"><span>WhatsApp Export Desk</span></a>
       </div>
     </div>
   </main>
-
   <footer id="site-footer"></footer>
-  <div id="site-overlays"></div>
 
   <script src="/js/config.js"></script>
   <script src="/js/data.js"></script>
